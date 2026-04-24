@@ -1,0 +1,44 @@
+version: "3.8"
+
+services:
+  php8x:
+    image: deathwalker66/php8x
+    container_name: DEV.PHP8x
+    hostname: dev-php8x
+    volumes:
+      - type: bind
+        source: ./APP
+        target: /APP
+      - type: bind
+        source: ./CFG/php/php.ini
+        target: /etc/php8/php.ini
+      - type: bind
+        source: /mnt/Dock/Com
+        target: /COM
+      - type: bind
+        source: ./SCP
+        target: /SCP      
+      - type: bind
+        source: ./LOG/php/errors.log
+        target: /var/log/php/errors.log
+    ports:
+      - target: 22
+        published: 39122
+        protocol: tcp
+        mode: host
+      - target: 8000
+        published: 39180
+        protocol: tcp
+        mode: host
+    networks:
+      - catnet
+    env_file:
+      - .env
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  catnet:
+    name: catnet
+    external: true
